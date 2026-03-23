@@ -1,0 +1,86 @@
+// _base.scss
+@use 'variables' as *;
+
+// Базовый класс для наследования (@extend)
+%card-base {
+    border-radius: $radius-md;
+    background-color: $card-bg;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+// Сброс базовых стилей
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: $bg-color;
+    color: $text-color;
+    line-height: 1.5;
+}
+
+.main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: $padding-lg * 2 $padding-lg;
+}
+
+// Стили секции
+.products {
+    &__title {
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: $padding-lg * 2;
+        color: $text-color;
+        position: relative;
+        
+        &::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: $primary-color;
+            margin: $padding-sm auto 0;
+            border-radius: $radius-sm;
+        }
+    }
+    
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: $padding-lg;
+    }
+}
+
+// Адаптивность для сетки
+@include responsive(tablet) {
+    .products__grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: $padding-md;
+    }
+    
+    .products__title {
+        font-size: 28px;
+        margin-bottom: $padding-lg;
+    }
+}
+
+@include responsive(mobile) {
+    .main {
+        padding: $padding-lg $padding-md;
+    }
+    
+    .products__grid {
+        grid-template-columns: 1fr;
+        gap: $padding-md;
+    }
+    
+    .products__title {
+        font-size: 24px;
+    }
+}

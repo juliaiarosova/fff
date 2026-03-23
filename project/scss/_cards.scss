@@ -1,0 +1,102 @@
+// _cards.scss
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.card {
+    @extend %card-base;
+    display: flex;
+    flex-direction: column;
+    box-shadow: $shadow-sm;
+    
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: $shadow-hover;
+    }
+    
+    // Обертка для изображения
+    &__image-wrapper {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        background-color: #f3f4f6;
+    }
+    
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        
+        .card:hover & {
+            transform: scale(1.05);
+        }
+    }
+    
+    &__title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: $padding-md $padding-md 0;
+        color: $text-color;
+        line-height: 1.4;
+    }
+    
+    &__description {
+        font-size: 14px;
+        color: $text-light;
+        margin: $padding-sm $padding-md;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    &__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding: $padding-md;
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    &__price {
+        font-size: 20px;
+        font-weight: 700;
+        color: $primary-color;
+    }
+    
+    &__button {
+        @include button-style($primary-color, white, 15%);
+        font-size: 14px;
+        font-weight: 500;
+        padding: $padding-sm $padding-lg;
+        border-radius: $radius-sm;
+        
+        // Альтернативный вариант стиля (можно использовать модификатор)
+        &--secondary {
+            @include button-style($secondary-color, white);
+        }
+    }
+}
+
+// Дополнительные стили для адаптивности карточек
+@include responsive(mobile) {
+    .card {
+        &__image-wrapper {
+            height: 200px;
+        }
+        
+        &__title {
+            font-size: 16px;
+        }
+        
+        &__price {
+            font-size: 18px;
+        }
+        
+        &__button {
+            padding: $padding-sm $padding-md;
+        }
+    }
+}

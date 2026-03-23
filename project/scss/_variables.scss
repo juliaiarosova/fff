@@ -1,0 +1,28 @@
+// _variables.scss
+// Переменные для цветов
+$primary-color: #4f46e5;      // Основной цвет (кнопки, акценты)
+$secondary-color: #f59e0b;    // Дополнительный цвет
+$text-color: #1f2937;         // Основной цвет текста
+$text-light: #6b7280;         // Светлый текст (описание)
+$bg-color: #f9fafb;           // Цвет фона страницы
+$card-bg: #ffffff;            // Цвет фона карточки
+
+// Переменные для отступов
+$padding-sm: 8px;
+$padding-md: 16px;
+$padding-lg: 24px;
+
+// Переменные для радиусов
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+
+// Переменные для теней
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.15);
+
+// Переменные для брейкпоинтов (адаптивность)
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
